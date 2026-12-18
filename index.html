@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathMind AI - Math Solver</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+</head>
+<body>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">∑</div>
+        <div>
+          <h1>MathMind <span>AI</span></h1>
+          <p>Your intelligent math assistant</p>
+        </div>
+      </div>
+      <div class="status">
+        <span class="status-dot"></span> Solver ready
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div class="welcome-tag">✦ SMART MATH SOLVER</div>
+        <h2>Solve any problem.<br><span>Understand every step.</span></h2>
+        <p>Enter a mathematical problem and let MathMind guide you through the solution.</p>
+      </section>
+
+      <section class="solver-card">
+        <div class="card-heading">
+          <div>
+            <h3>Enter your problem</h3>
+            <p>Type an expression or equation below.</p>
+          </div>
+          <span class="math-symbol">ƒ(x)</span>
+        </div>
+
+        <textarea id="problem" placeholder="Example: 2x + 5 = 15&#10;Or: x^2 - 5x + 6 = 0&#10;Or: 25 * 4 + 10"></textarea>
+
+        <div class="examples">
+          <span>Try an example:</span>
+          <button class="example" data-problem="2x + 5 = 15">Linear</button>
+          <button class="example" data-problem="x^2 - 5x + 6 = 0">Quadratic</button>
+          <button class="example" data-problem="25 * 4 + 10">Arithmetic</button>
+        </div>
+
+        <div class="actions">
+          <button id="solveBtn" class="solve-btn">✦ Solve Problem</button>
+          <button id="clearBtn" class="clear-btn">Clear</button>
+        </div>
+
+        <p id="error" class="error" role="alert"></p>
+      </section>
+
+      <section id="result" class="result-card hidden" aria-live="polite">
+        <div class="result-heading">
+          <div>
+            <span class="result-label">YOUR SOLUTION</span>
+            <h3>Problem solved!</h3>
+          </div>
+          <span class="success-icon">✓</span>
+        </div>
+
+        <div class="answer-box">
+          <span>FINAL ANSWER</span>
+          <h2 id="answer">—</h2>
+        </div>
+
+        <h3 class="steps-title">Step-by-step explanation</h3>
+        <div id="steps" class="steps"></div>
+      </section>
+
+      <section class="history-card">
+        <div class="history-heading">
+          <div>
+            <h3>Recent calculations</h3>
+            <p>Your previous problems</p>
+          </div>
+          <button id="clearHistory">Clear history</button>
+        </div>
+        <div id="history" class="history-list">
+          <p class="empty">Your calculations will appear here.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>MathMind AI · Learn mathematics one step at a time.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
